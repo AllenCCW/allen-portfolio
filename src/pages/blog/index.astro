@@ -1,8 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 
-// In the future, you can use Astro's content collections here
-// For now, we'll have a placeholder blog page
 const posts = [
   {
     title: "Micro-LED 巨量轉移技術：流體自組裝（FSA）的突破之路",
@@ -10,6 +8,9 @@ const posts = [
     category: "技術分享",
     excerpt: "分享我們團隊如何在六個月內完成美國實驗室 FSA 技術轉移到台灣工廠，並達成 99.99% 的量產轉移良率。",
     slug: "micro-led-fsa-transfer",
+    cover: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=600&fit=crop&auto=format",
+    coverSm: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=480&fit=crop&auto=format",
+    featured: true,
   },
   {
     title: "2024 Touch Taiwan 優秀產品獎：13.3 吋透明 Micro-LED 面板開發歷程",
@@ -17,6 +18,8 @@ const posts = [
     category: "專案心得",
     excerpt: "與工研院、業成合作開發可撓式透明顯示面板，這是一段充滿挑戰的旅程，也是台灣顯示技術的重要里程碑。",
     slug: "touch-taiwan-award-2024",
+    cover: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=480&fit=crop&auto=format",
+    featured: false,
   },
   {
     title: "FMEA 在 Micro-LED 製程中的應用：從設計到量產的風險管控",
@@ -24,61 +27,174 @@ const posts = [
     category: "技術分享",
     excerpt: "DFMEA、PFMEA、SFMEA 三大工具如何協助我們在 Micro-LED 量產過程中系統性識別與控制風險。",
     slug: "fmea-micro-led-process",
+    cover: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=480&fit=crop&auto=format",
+    featured: false,
   },
 ];
+
+const categories = ['全部', '技術分享', '專案心得'];
+const featured = posts.find(p => p.featured);
+const rest = posts.filter(p => !p.featured);
 ---
-<Base title="文章">
-  <style>
-    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
-    .page-sub { color: var(--color-muted); margin-bottom: 3rem; font-size: 0.97rem; }
+<Base title="文章" lang="zh-TW" langSwitchHref="/en/blog">
+<style>
+  .page-header { margin-bottom: 3rem; }
+  .page-header h1 {
+    font-family: var(--font-serif);
+    font-size: 2.4rem; font-weight: 700;
+    letter-spacing: -0.03em; margin-bottom: 0.5rem;
+  }
+  .page-sub { color: var(--color-muted); font-size: 1rem; }
 
-    .posts { display: flex; flex-direction: column; gap: 0; }
-    .post-item {
-      padding: 1.75rem 0; border-bottom: 1px solid var(--color-border);
-      display: block; transition: none;
-    }
-    .post-item:first-child { border-top: 1px solid var(--color-border); }
-    .post-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
-    .post-cat {
-      font-size: 0.75rem; font-weight: 600; color: var(--color-accent);
-      background: #eff6ff; padding: 0.2rem 0.6rem; border-radius: 99px;
-    }
-    .post-date { font-size: 0.8rem; color: var(--color-muted); }
-    .post-title {
-      font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em;
-      margin-bottom: 0.4rem; color: var(--color-text);
-      transition: color 0.15s;
-    }
-    .post-item:hover .post-title { color: var(--color-accent); }
-    .post-excerpt { font-size: 0.88rem; color: var(--color-muted); line-height: 1.65; }
+  /* ── CATEGORY TABS ── */
+  .tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem; border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0;
+  }
+  .tab {
+    font-size: 0.88rem; font-weight: 600; padding: 0.55rem 1.1rem;
+    border-radius: 99px 99px 0 0; cursor: pointer;
+    color: var(--color-muted); background: transparent;
+    border: none; transition: all 0.15s;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .tab.active { color: var(--color-text); border-bottom-color: var(--color-accent); }
+  .tab:hover { color: var(--color-text); }
 
-    .coming-soon {
-      text-align: center; padding: 4rem 2rem;
-      background: var(--color-bg-soft); border-radius: 16px;
-      border: 1px dashed var(--color-border);
-      margin-top: 2rem;
-    }
-    .coming-soon p { color: var(--color-muted); font-size: 0.92rem; margin-top: 0.5rem; }
-  </style>
+  /* ── FEATURED CARD ── */
+  .featured {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    overflow: hidden; margin-bottom: 3rem;
+    background: var(--color-bg-card);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .featured:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .featured-img { height: 360px; overflow: hidden; }
+  .featured-img img { width: 100%; height: 100%; object-fit: cover; }
+  .featured-body { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+  .featured-eyebrow {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--color-accent);
+    margin-bottom: 1rem;
+  }
+  .featured-body h2 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem; font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1.35;
+    margin-bottom: 1rem;
+  }
+  .featured-body p { color: var(--color-muted); line-height: 1.8; font-size: 0.95rem; flex: 1; }
+  .featured-meta {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .post-cat {
+    font-size: 0.72rem; font-weight: 700;
+    color: var(--color-accent); background: var(--color-accent-l);
+    padding: 0.2rem 0.65rem; border-radius: 99px;
+  }
+  .post-date { font-size: 0.8rem; color: var(--color-subtle); }
 
+  /* ── GRID CARDS ── */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .card {
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    overflow: hidden; background: var(--color-bg-card);
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .card-img { height: 200px; overflow: hidden; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .card:hover .card-img img { transform: scale(1.04); }
+  .card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .card-body h3 {
+    font-family: var(--font-serif);
+    font-size: 1.05rem; font-weight: 700;
+    line-height: 1.5; margin-bottom: 0.75rem; flex: 1;
+  }
+  .card-body p { color: var(--color-muted); font-size: 0.85rem; line-height: 1.7; margin-bottom: 1rem; }
+  .card-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+  /* ── COMING SOON ── */
+  .coming-soon {
+    margin-top: 3rem; padding: 3rem 2rem; text-align: center;
+    border: 1px dashed var(--color-border); border-radius: var(--radius);
+    background: var(--color-bg-soft);
+  }
+  .coming-soon p { color: var(--color-muted); font-size: 0.9rem; margin-top: 0.5rem; }
+
+  @media (max-width: 768px) {
+    .featured { grid-template-columns: 1fr; }
+    .featured-img { height: 220px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 500px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="page-header">
   <h1>文章</h1>
   <p class="page-sub">分享顯示技術、工程管理與職涯心得</p>
+</div>
 
-  <div class="posts">
-    {posts.map(post => (
-      <a href={`/blog/${post.slug}`} class="post-item">
-        <div class="post-meta">
+<div class="tabs">
+  {categories.map((cat, i) => (
+    <button class={`tab${i === 0 ? ' active' : ''}`}>{cat}</button>
+  ))}
+</div>
+
+{featured && (
+  <a href={`/blog/${featured.slug}`} class="featured">
+    <div class="featured-img">
+      <img src={featured.cover} alt={featured.title} loading="lazy" />
+    </div>
+    <div class="featured-body">
+      <div class="featured-eyebrow">精選文章</div>
+      <h2>{featured.title}</h2>
+      <p>{featured.excerpt}</p>
+      <div class="featured-meta">
+        <span class="post-cat">{featured.category}</span>
+        <span class="post-date">
+          {new Date(featured.date).toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' })}
+        </span>
+      </div>
+    </div>
+  </a>
+)}
+
+<div class="grid">
+  {rest.map(post => (
+    <a href={`/blog/${post.slug}`} class="card">
+      <div class="card-img">
+        <img src={post.cover} alt={post.title} loading="lazy" />
+      </div>
+      <div class="card-body">
+        <h3>{post.title}</h3>
+        <p>{post.excerpt}</p>
+        <div class="card-meta">
           <span class="post-cat">{post.category}</span>
-          <span class="post-date">{new Date(post.date).toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+          <span class="post-date">
+            {new Date(post.date).toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </span>
         </div>
-        <div class="post-title">{post.title}</div>
-        <div class="post-excerpt">{post.excerpt}</div>
-      </a>
-    ))}
-  </div>
+      </div>
+    </a>
+  ))}
+</div>
 
-  <div class="coming-soon">
-    <strong>🚀 更多文章即將發布</strong>
-    <p>正在整理多年的技術積累與工程心得，敬請期待。</p>
-  </div>
+<div class="coming-soon">
+  <strong>🚀 更多文章即將發布</strong>
+  <p>正在整理多年的技術積累與工程心得，敬請期待。</p>
+</div>
 </Base>

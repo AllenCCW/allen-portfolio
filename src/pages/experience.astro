@@ -3,8 +3,12 @@ import Base from '../layouts/Base.astro';
 
 const jobs = [
   {
-    company: "群創光電 (Innolux)",
+    company: "群創光電",
+    companyEn: "Innolux",
     location: "台灣苗栗",
+    initial: "I",
+    color: "#92400e",
+    colorBg: "#fef3c7",
     title: "資深副理 — 次世代顯示技術推進部",
     period: "2022年5月 — 至今",
     highlights: [
@@ -17,8 +21,12 @@ const jobs = [
     tags: ["Micro-LED", "FSA", "AOI", "NPI"],
   },
   {
-    company: "鐳亞電子 (Leia Inc.)",
+    company: "鐳亞電子",
+    companyEn: "Leia Inc.",
     location: "中國蘇州",
+    initial: "L",
+    color: "#1d4ed8",
+    colorBg: "#eff6ff",
     title: "資深經理 — 製程工藝部",
     period: "2021年11月 — 2022年5月",
     highlights: [
@@ -29,8 +37,12 @@ const jobs = [
     tags: ["車載顯示", "IATF16949", "PFMEA"],
   },
   {
-    company: "鴻海精密工業 (Foxconn)",
+    company: "鴻海精密工業",
+    companyEn: "Foxconn",
     location: "台灣新竹",
+    initial: "F",
+    color: "#047857",
+    colorBg: "#d1fae5",
     title: "副理 — 技術整合研發中心",
     period: "2014年11月 — 2021年10月",
     highlights: [
@@ -38,13 +50,17 @@ const jobs = [
       "參與台灣首座 G6（1850mm×1500mm）LTPS-TFT 基板廠建置，並於兩年內成功技轉至群創光電。",
       "成功導入 Apple、Huawei、Xiaomi、Bosch 等品牌，交付超過 700 萬台 6.67 吋 Redmi K30，客戶退貨率低於 1000 ppm。",
       "與夏普（Sharp）合作開發 D520 成本優化產品，達成量產目標。",
-      "2018 年通過鴻海內部認證講師資格；2015 年獲 A+ KPI 評等，2016 年獲最佳工程師競賽冠軍，並在六個月內由資深工程師晉升副理。",
+      "2018 年通過鴻海內部認證講師資格；2016 年獲最佳工程師競賽冠軍，並在六個月內由資深工程師晉升副理。",
     ],
     tags: ["LTPS", "FMEA", "Six Sigma", "可靠度驗證"],
   },
   {
-    company: "友達光電 (AUO)",
+    company: "友達光電",
+    companyEn: "AUO",
     location: "新加坡",
+    initial: "A",
+    color: "#7c3aed",
+    colorBg: "#ede9fe",
     title: "資深工程師 — TFT-LCD 製程整合",
     period: "2012年10月 — 2014年8月",
     highlights: [
@@ -55,8 +71,12 @@ const jobs = [
     tags: ["AHVA", "ESD", "DOE", "高PPI"],
   },
   {
-    company: "奇美電子 (Chimei-Innolux)",
+    company: "奇美電子",
+    companyEn: "Chimei-Innolux",
     location: "台灣苗栗",
+    initial: "C",
+    color: "#b45309",
+    colorBg: "#fff7ed",
     title: "資深工程師 — 產品專案工程",
     period: "2011年8月 — 2012年8月",
     highlights: [
@@ -66,8 +86,12 @@ const jobs = [
     tags: ["LTPS", "Color Filter", "iPhone"],
   },
   {
-    company: "統寶光電 (TPO Displays)",
+    company: "統寶光電",
+    companyEn: "TPO Displays",
     location: "台灣苗栗",
+    initial: "T",
+    color: "#0369a1",
+    colorBg: "#e0f2fe",
     title: "高級工程師 — 新產品導入工程",
     period: "2008年1月 — 2011年8月",
     highlights: [
@@ -78,60 +102,127 @@ const jobs = [
   },
 ];
 ---
-<Base title="工作經歷">
-  <style>
-    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
-    .page-sub { color: var(--color-muted); margin-bottom: 3rem; font-size: 0.97rem; }
+<Base title="工作經歷" lang="zh-TW" langSwitchHref="/en/experience">
+<style>
+  .page-header { margin-bottom: 3rem; }
+  .page-header h1 {
+    font-family: var(--font-serif);
+    font-size: 2.4rem; font-weight: 700;
+    letter-spacing: -0.03em; margin-bottom: 0.5rem;
+  }
+  .page-sub { color: var(--color-muted); font-size: 1rem; }
 
-    .timeline { position: relative; }
-    .timeline::before {
-      content: ''; position: absolute; left: 0; top: 0.5rem; bottom: 0;
-      width: 2px; background: var(--color-border);
-    }
-    .job { position: relative; padding-left: 2rem; margin-bottom: 3rem; }
-    .job::before {
-      content: ''; position: absolute; left: -5px; top: 0.4rem;
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--color-accent); border: 2px solid #fff;
-      box-shadow: 0 0 0 2px var(--color-accent);
-    }
-    .job-header { margin-bottom: 0.75rem; }
-    .job-company { font-weight: 700; font-size: 1.1rem; }
-    .job-title { color: var(--color-muted); font-size: 0.92rem; margin-top: 0.1rem; }
-    .job-period {
-      display: inline-block; font-size: 0.78rem; font-weight: 500;
-      color: var(--color-accent); background: #eff6ff;
-      padding: 0.2rem 0.6rem; border-radius: 99px; margin-top: 0.35rem;
-    }
-    .job-location { font-size: 0.78rem; color: var(--color-muted); margin-left: 0.5rem; }
-    ul { list-style: none; padding: 0; }
-    ul li { position: relative; padding-left: 1rem; margin-bottom: 0.5rem; font-size: 0.9rem; color: #374151; line-height: 1.7; }
-    ul li::before { content: '·'; position: absolute; left: 0; color: var(--color-accent); font-weight: 700; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
-    .tag {
-      font-size: 0.75rem; padding: 0.2rem 0.6rem;
-      border: 1px solid var(--color-border); border-radius: 99px;
-      color: var(--color-muted);
-    }
+  /* ── TIMELINE ── */
+  .timeline { position: relative; max-width: 800px; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 27px; top: 0; bottom: 0;
+    width: 1px; background: var(--color-border);
+  }
 
-    .edu { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--color-border); }
-    .edu h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
-    .edu-item { background: var(--color-bg-soft); border: 1px solid var(--color-border); border-radius: 12px; padding: 1.25rem 1.5rem; }
-    .edu-school { font-weight: 700; }
-    .edu-degree { color: var(--color-muted); font-size: 0.9rem; margin-top: 0.25rem; }
-    .edu-thesis { font-size: 0.85rem; color: var(--color-muted); margin-top: 0.5rem; font-style: italic; }
-  </style>
+  .job { position: relative; padding-left: 72px; margin-bottom: 3rem; }
 
+  .job-logo {
+    position: absolute; left: 0; top: 0;
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700;
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
+  }
+
+  .job-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius); padding: 1.75rem;
+    transition: box-shadow 0.2s;
+  }
+  .job-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+
+  .job-header { margin-bottom: 1.25rem; }
+  .job-company {
+    font-family: var(--font-serif);
+    font-weight: 700; font-size: 1.15rem; margin-bottom: 0.25rem;
+  }
+  .job-company-en { font-size: 0.85rem; color: var(--color-muted); margin-bottom: 0.35rem; }
+  .job-title { color: var(--color-muted); font-size: 0.9rem; margin-bottom: 0.6rem; }
+  .job-meta { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .job-period {
+    display: inline-flex; align-items: center;
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--color-accent); background: var(--color-accent-l);
+    padding: 0.2rem 0.7rem; border-radius: 99px;
+  }
+  .job-location { font-size: 0.8rem; color: var(--color-subtle); }
+
+  ul { list-style: none; padding: 0; margin-bottom: 1.25rem; }
+  li {
+    position: relative; padding-left: 1.1rem;
+    margin-bottom: 0.6rem; font-size: 0.9rem;
+    color: #44403c; line-height: 1.75;
+  }
+  li::before {
+    content: ''; position: absolute; left: 0; top: 0.6em;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-size: 0.75rem; padding: 0.2rem 0.65rem;
+    border: 1px solid var(--color-border); border-radius: 99px;
+    color: var(--color-muted); background: var(--color-bg-soft);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-section {
+    max-width: 800px; margin-top: 1rem; padding-top: 3rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .edu-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem;
+  }
+  .edu-card {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius); padding: 1.5rem;
+  }
+  .edu-logo {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: #fef3c7; border: 1px solid var(--color-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem; flex-shrink: 0;
+  }
+  .edu-school { font-weight: 700; font-size: 1rem; margin-bottom: 0.25rem; }
+  .edu-degree { color: var(--color-muted); font-size: 0.88rem; margin-bottom: 0.4rem; }
+  .edu-thesis { font-size: 0.83rem; color: var(--color-subtle); font-style: italic; }
+
+  @media (max-width: 640px) {
+    .timeline::before { left: 0; display: none; }
+    .job { padding-left: 0; padding-top: 3.5rem; }
+    .job-logo { top: 0; left: 0; }
+  }
+</style>
+
+<div class="page-header">
   <h1>工作經歷</h1>
   <p class="page-sub">17 年顯示技術產業歷程，橫跨台灣、中國、新加坡</p>
+</div>
 
-  <div class="timeline">
-    {jobs.map(job => (
-      <div class="job">
+<div class="timeline">
+  {jobs.map(job => (
+    <div class="job">
+      <div class="job-logo" style={`background:${job.colorBg};color:${job.color};border-color:${job.colorBg}`}>
+        {job.initial}
+      </div>
+      <div class="job-card">
         <div class="job-header">
           <div class="job-company">{job.company}</div>
+          <div class="job-company-en">{job.companyEn}</div>
           <div class="job-title">{job.title}</div>
-          <div>
+          <div class="job-meta">
             <span class="job-period">{job.period}</span>
             <span class="job-location">📍 {job.location}</span>
           </div>
@@ -143,15 +234,19 @@ const jobs = [
           {job.tags.map(t => <span class="tag">{t}</span>)}
         </div>
       </div>
-    ))}
-  </div>
+    </div>
+  ))}
+</div>
 
-  <div class="edu">
-    <h2>學歷</h2>
-    <div class="edu-item">
+<div class="edu-section">
+  <div class="edu-title">學歷</div>
+  <div class="edu-card">
+    <div class="edu-logo">🎓</div>
+    <div>
       <div class="edu-school">淡江大學 TamKang University</div>
-      <div class="edu-degree">化學與材料工程系 高分子合成組 · 碩士 · 2005–2007</div>
+      <div class="edu-degree">化學與材料工程系 高分子合成組・碩士・2005–2007</div>
       <div class="edu-thesis">論文：水性聚氨酯-奈米金複合材料之製備與特性分析</div>
     </div>
   </div>
+</div>
 </Base>

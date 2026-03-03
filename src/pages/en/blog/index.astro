@@ -1,0 +1,185 @@
+---
+import Base from '../../../layouts/Base.astro';
+
+const posts = [
+  {
+    title: "Micro-LED Mass Transfer: Breakthrough in Fluidic Self-Assembly (FSA)",
+    date: "2024-06-01",
+    category: "Technical",
+    excerpt: "How our team completed the FSA technology transfer from a US lab to our Taiwan factory in six months, achieving 99.99% production transfer yield.",
+    slug: "micro-led-fsa-transfer",
+    cover: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=600&fit=crop&auto=format",
+    featured: true,
+  },
+  {
+    title: "2024 Touch Taiwan Outstanding Product Award: 13.3-inch Transparent Micro-LED Panel",
+    date: "2024-08-15",
+    category: "Project",
+    excerpt: "Developing a flexible transparent display panel with ITRI and GIS — a challenging journey representing a major milestone in Taiwan's display technology.",
+    slug: "touch-taiwan-award-2024",
+    cover: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=480&fit=crop&auto=format",
+    featured: false,
+  },
+  {
+    title: "FMEA in Micro-LED Process: Risk Management from Design to Mass Production",
+    date: "2024-03-10",
+    category: "Technical",
+    excerpt: "How DFMEA, PFMEA, and SFMEA systematically helped us identify and control risks throughout the Micro-LED mass production process.",
+    slug: "fmea-micro-led-process",
+    cover: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=480&fit=crop&auto=format",
+    featured: false,
+  },
+];
+
+const categories = ['All', 'Technical', 'Project'];
+const featured = posts.find(p => p.featured);
+const rest = posts.filter(p => !p.featured);
+---
+<Base title="Blog" lang="en" langSwitchHref="/blog">
+<style>
+  .page-header { margin-bottom: 3rem; }
+  .page-header h1 {
+    font-family: var(--font-serif);
+    font-size: 2.4rem; font-weight: 700;
+    letter-spacing: -0.03em; margin-bottom: 0.5rem;
+  }
+  .page-sub { color: var(--color-muted); font-size: 1rem; }
+
+  .tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem; border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0;
+  }
+  .tab {
+    font-size: 0.88rem; font-weight: 600; padding: 0.55rem 1.1rem;
+    border-radius: 99px 99px 0 0; cursor: pointer;
+    color: var(--color-muted); background: transparent;
+    border: none; transition: all 0.15s;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .tab.active { color: var(--color-text); border-bottom-color: var(--color-accent); }
+  .tab:hover { color: var(--color-text); }
+
+  .featured {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    overflow: hidden; margin-bottom: 3rem;
+    background: var(--color-bg-card);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .featured:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .featured-img { height: 360px; overflow: hidden; }
+  .featured-img img { width: 100%; height: 100%; object-fit: cover; }
+  .featured-body { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+  .featured-eyebrow {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--color-accent); margin-bottom: 1rem;
+  }
+  .featured-body h2 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem; font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 1rem;
+  }
+  .featured-body p { color: var(--color-muted); line-height: 1.8; font-size: 0.95rem; flex: 1; }
+  .featured-meta {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .post-cat {
+    font-size: 0.72rem; font-weight: 700;
+    color: var(--color-accent); background: var(--color-accent-l);
+    padding: 0.2rem 0.65rem; border-radius: 99px;
+  }
+  .post-date { font-size: 0.8rem; color: var(--color-subtle); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .card {
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    overflow: hidden; background: var(--color-bg-card);
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .card-img { height: 200px; overflow: hidden; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .card:hover .card-img img { transform: scale(1.04); }
+  .card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .card-body h3 {
+    font-family: var(--font-serif);
+    font-size: 1.05rem; font-weight: 700;
+    line-height: 1.5; margin-bottom: 0.75rem; flex: 1;
+  }
+  .card-body p { color: var(--color-muted); font-size: 0.85rem; line-height: 1.7; margin-bottom: 1rem; }
+  .card-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+  .coming-soon {
+    margin-top: 3rem; padding: 3rem 2rem; text-align: center;
+    border: 1px dashed var(--color-border); border-radius: var(--radius);
+    background: var(--color-bg-soft);
+  }
+  .coming-soon p { color: var(--color-muted); font-size: 0.9rem; margin-top: 0.5rem; }
+
+  @media (max-width: 768px) {
+    .featured { grid-template-columns: 1fr; }
+    .featured-img { height: 220px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+</style>
+
+<div class="page-header">
+  <h1>Blog</h1>
+  <p class="page-sub">Insights on display technology, engineering management, and career journey</p>
+</div>
+
+<div class="tabs">
+  {categories.map((cat, i) => (
+    <button class={`tab${i === 0 ? ' active' : ''}`}>{cat}</button>
+  ))}
+</div>
+
+{featured && (
+  <a href={`/en/blog/${featured.slug}`} class="featured">
+    <div class="featured-img">
+      <img src={featured.cover} alt={featured.title} loading="lazy" />
+    </div>
+    <div class="featured-body">
+      <div class="featured-eyebrow">Featured Article</div>
+      <h2>{featured.title}</h2>
+      <p>{featured.excerpt}</p>
+      <div class="featured-meta">
+        <span class="post-cat">{featured.category}</span>
+        <span class="post-date">
+          {new Date(featured.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+        </span>
+      </div>
+    </div>
+  </a>
+)}
+
+<div class="grid">
+  {rest.map(post => (
+    <a href={`/en/blog/${post.slug}`} class="card">
+      <div class="card-img">
+        <img src={post.cover} alt={post.title} loading="lazy" />
+      </div>
+      <div class="card-body">
+        <h3>{post.title}</h3>
+        <p>{post.excerpt}</p>
+        <div class="card-meta">
+          <span class="post-cat">{post.category}</span>
+          <span class="post-date">
+            {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </span>
+        </div>
+      </div>
+    </a>
+  ))}
+</div>
+
+<div class="coming-soon">
+  <strong>🚀 More articles coming soon</strong>
+  <p>Compiling years of technical knowledge and engineering insights. Stay tuned.</p>
+</div>
+</Base>

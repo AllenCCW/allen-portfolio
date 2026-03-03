@@ -2,11 +2,45 @@
 export interface Props {
   title: string;
   description?: string;
+  lang?: 'zh-TW' | 'en';
+  langSwitchHref?: string;
 }
-const { title, description = "Allen Wong 翁仲慶 - Micro-LED & Display Technology Engineer" } = Astro.props;
+
+const {
+  title,
+  description = "Allen Wong 翁仲慶 - Micro-LED & Display Technology Engineer",
+  lang = 'zh-TW',
+  langSwitchHref,
+} = Astro.props;
+
+const isEn = lang === 'en';
+const path = Astro.url.pathname;
+
+const navLinks = isEn
+  ? [
+      { href: '/en/',           label: 'About'      },
+      { href: '/en/experience', label: 'Experience' },
+      { href: '/en/blog',       label: 'Blog'       },
+      { href: '/en/contact',    label: 'Contact'    },
+    ]
+  : [
+      { href: '/',           label: '關於' },
+      { href: '/experience', label: '經歷' },
+      { href: '/blog',       label: '文章' },
+      { href: '/contact',    label: '聯繫' },
+    ];
+
+const defaultLangSwitch = isEn ? '/' : '/en/';
+const langToggleHref = langSwitchHref ?? defaultLangSwitch;
+const langToggleLabel = isEn ? '中文' : 'EN';
+
+function isActive(href: string) {
+  if (href === '/' || href === '/en/') return path === href;
+  return path.startsWith(href);
+}
 ---
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,63 +48,133 @@ const { title, description = "Allen Wong 翁仲慶 - Micro-LED & Display Technol
   <title>{title} | Allen Wong</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     :root {
-      --color-text: #1a1a1a;
-      --color-muted: #6b7280;
-      --color-accent: #2563eb;
-      --color-bg: #ffffff;
-      --color-bg-soft: #f9fafb;
-      --color-border: #e5e7eb;
-      --font-sans: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
-      --max-w: 720px;
+      --color-bg:       #faf9f7;
+      --color-bg-soft:  #f0ebe3;
+      --color-bg-card:  #ffffff;
+      --color-text:     #1c1917;
+      --color-muted:    #78716c;
+      --color-subtle:   #a8a29e;
+      --color-accent:   #92400e;
+      --color-accent-l: #fef3c7;
+      --color-border:   #e8e0d5;
+      --font-serif: 'Noto Serif TC', Georgia, serif;
+      --font-sans:  'Noto Sans TC', system-ui, sans-serif;
+      --max-w: 1100px;
+      --radius: 14px;
     }
-    html { font-family: var(--font-sans); color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased; }
+
+    html {
+      font-family: var(--font-sans);
+      color: var(--color-text);
+      background: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+    }
     body { min-height: 100vh; display: flex; flex-direction: column; }
     a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; }
-    
-    /* NAV */
+    img { max-width: 100%; display: block; }
+
+    /* ── NAV ── */
     nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,249,247,0.95);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--color-border);
-      position: sticky; top: 0; background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(8px); z-index: 100;
     }
     .nav-inner {
-      max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem;
-      display: flex; align-items: center; justify-content: space-between; height: 60px;
+      max-width: var(--max-w); margin: 0 auto; padding: 0 2rem;
+      display: flex; align-items: center; height: 64px; gap: 2rem;
     }
-    .nav-logo { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
-    .nav-links { display: flex; gap: 1.75rem; }
-    .nav-links a { font-size: 0.9rem; color: var(--color-muted); transition: color 0.15s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--color-text); }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-weight: 700; font-size: 1.1rem;
+      letter-spacing: -0.01em; color: var(--color-text);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .nav-links {
+      flex: 1; display: flex; align-items: center;
+      justify-content: center; gap: 2rem;
+    }
+    .nav-links a {
+      font-size: 0.9rem; color: var(--color-muted);
+      transition: color 0.15s; position: relative;
+    }
+    .nav-links a:hover { color: var(--color-text); }
+    .nav-links a.active { color: var(--color-text); font-weight: 600; }
+    .nav-links a.active::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: var(--color-accent); border-radius: 2px;
+    }
+    .nav-lang {
+      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--color-muted); border: 1px solid var(--color-border);
+      border-radius: 99px; padding: 0.3rem 0.8rem;
+      transition: all 0.15s;
+    }
+    .nav-lang:hover { color: var(--color-text); border-color: var(--color-accent); }
 
-    /* MAIN */
-    main { flex: 1; max-width: var(--max-w); margin: 0 auto; padding: 3rem 1.5rem; width: 100%; }
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 3.5rem 2rem; width: 100%;
+    }
 
-    /* FOOTER */
-    footer { border-top: 1px solid var(--color-border); padding: 2rem 1.5rem; text-align: center; color: var(--color-muted); font-size: 0.82rem; }
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding: 2rem;
+      font-size: 0.82rem; color: var(--color-muted);
+    }
+    .footer-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.75rem;
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { transition: color 0.15s; }
+    .footer-links a:hover { color: var(--color-text); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      .nav-inner { padding: 0 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      .nav-links a { font-size: 0.82rem; }
+      main { padding: 2.5rem 1.25rem; }
+    }
   </style>
 </head>
 <body>
   <nav>
     <div class="nav-inner">
-      <a href="/" class="nav-logo">Allen Wong</a>
+      <a href={isEn ? '/en/' : '/'} class="nav-logo">Allen Wong</a>
       <div class="nav-links">
-        <a href="/">關於</a>
-        <a href="/experience">經歷</a>
-        <a href="/blog">文章</a>
-        <a href="/contact">聯繫</a>
+        {navLinks.map(link => (
+          <a href={link.href} class={isActive(link.href) ? 'active' : ''}>{link.label}</a>
+        ))}
       </div>
+      <a href={langToggleHref} class="nav-lang">🌐 {langToggleLabel}</a>
     </div>
   </nav>
+
   <main>
     <slot />
   </main>
+
   <footer>
-    © {new Date().getFullYear()} Allen Wong 翁仲慶 · All rights reserved.
+    <div class="footer-inner">
+      <span>© {new Date().getFullYear()} Allen Wong 翁仲慶</span>
+      <div class="footer-links">
+        <a href="mailto:allenwong.mba@gmail.com">✉ Email</a>
+        <a href="https://www.linkedin.com/in/allenwong" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

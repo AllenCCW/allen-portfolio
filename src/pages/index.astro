@@ -1,106 +1,180 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="關於我">
-  <style>
-    .hero { margin-bottom: 4rem; }
-    .hero-tag {
-      display: inline-block;
-      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--color-accent);
-      background: #eff6ff; padding: 0.25rem 0.65rem; border-radius: 99px;
-      margin-bottom: 1.2rem;
-    }
-    h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1rem; }
-    .subtitle { font-size: 1.1rem; color: var(--color-muted); line-height: 1.7; max-width: 560px; }
-    
-    .section { margin-bottom: 3rem; }
-    .section-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 1.25rem; }
-    
-    p { line-height: 1.8; color: #374151; margin-bottom: 1rem; font-size: 0.97rem; }
+<Base title="關於我" lang="zh-TW" langSwitchHref="/en/">
+<style>
+  /* ── HERO ── */
+  .hero {
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: start; gap: 3rem; margin-bottom: 5rem;
+  }
+  .hero-label {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--color-accent);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--color-muted);
+    line-height: 1.8; max-width: 520px; margin-bottom: 0.75rem;
+  }
+  .hero-location {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.85rem; color: var(--color-subtle);
+    margin-bottom: 2rem;
+  }
+  .hero-avatar {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: linear-gradient(135deg, #92400e22, #fef3c7);
+    border: 3px solid var(--color-border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif); font-size: 2.4rem; font-weight: 700;
+    color: var(--color-accent); flex-shrink: 0;
+  }
+  .hero-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.6rem 1.25rem; border-radius: 99px;
+    font-size: 0.88rem; font-weight: 600; transition: all 0.15s;
+  }
+  .btn-primary { background: var(--color-text); color: var(--color-bg); }
+  .btn-primary:hover { background: var(--color-accent); }
+  .btn-outline {
+    border: 1.5px solid var(--color-border); color: var(--color-muted);
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--color-accent); color: var(--color-accent); }
 
-    .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .skill-tag {
-      font-size: 0.82rem; padding: 0.3rem 0.75rem;
-      border: 1px solid var(--color-border); border-radius: 99px;
-      color: var(--color-muted); background: var(--color-bg-soft);
-    }
+  /* ── STATS ── */
+  .stats {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1px; background: var(--color-border);
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    overflow: hidden; margin-bottom: 5rem;
+  }
+  .stat {
+    background: var(--color-bg-card);
+    padding: 2rem 1.5rem; text-align: center;
+  }
+  .stat-num {
+    font-family: var(--font-serif);
+    font-size: 2.4rem; font-weight: 700;
+    color: var(--color-accent); letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--color-muted); margin-top: 0.5rem; line-height: 1.5; }
 
-    .links { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.55rem 1.1rem; border-radius: 8px; font-size: 0.88rem; font-weight: 500;
-      transition: all 0.15s;
-    }
-    .btn-primary { background: var(--color-accent); color: #fff; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-outline { border: 1px solid var(--color-border); color: var(--color-text); }
-    .btn-outline:hover { background: var(--color-bg-soft); }
+  /* ── SECTION ── */
+  .section { margin-bottom: 4rem; }
+  .section-head {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+  .section-head::before {
+    content: ''; display: block;
+    width: 3px; height: 1.2em; background: var(--color-accent);
+    border-radius: 2px; flex-shrink: 0;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 1.1rem; font-weight: 700;
+  }
 
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .stat { background: var(--color-bg-soft); border: 1px solid var(--color-border); border-radius: 12px; padding: 1.2rem 1rem; text-align: center; }
-    .stat-num { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.03em; color: var(--color-accent); }
-    .stat-label { font-size: 0.78rem; color: var(--color-muted); margin-top: 0.25rem; }
+  p { line-height: 1.9; color: #44403c; margin-bottom: 1rem; font-size: 0.97rem; }
 
-    @media (max-width: 500px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-  </style>
+  /* ── SKILLS ── */
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-size: 0.82rem; padding: 0.35rem 0.85rem;
+    border: 1px solid var(--color-border); border-radius: 99px;
+    color: var(--color-muted); background: var(--color-bg-card);
+    transition: all 0.15s;
+  }
+  .skill-tag:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-l);
+  }
 
-  <div class="hero">
-    <span class="hero-tag">顯示技術工程師</span>
-    <h1>Allen Wong<br />翁仲慶</h1>
-    <p class="subtitle">
-      17 年顯示技術開發經驗，現專注於 Micro-LED 巨量轉移技術研發。<br />
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-avatar { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats .stat:last-child { grid-column: 1/-1; }
+  }
+</style>
+
+<div class="hero">
+  <div>
+    <div class="hero-label">顯示技術工程師</div>
+    <h1>Allen Wong<br/>翁仲慶</h1>
+    <p class="hero-sub">
+      17 年顯示技術開發經驗，現專注於 Micro-LED 巨量轉移技術研發。<br/>
       曾任職於群創光電、鴻海、友達光電，帶領跨國團隊完成多項量產里程碑。
     </p>
-    <div class="links">
+    <div class="hero-location">📍 台灣・苗栗　·　群創光電 Innolux</div>
+    <div class="hero-btns">
       <a href="/experience" class="btn btn-primary">查看完整經歷 →</a>
       <a href="mailto:allenwong.mba@gmail.com" class="btn btn-outline">✉ 聯繫我</a>
     </div>
   </div>
+  <div class="hero-avatar">A</div>
+</div>
 
-  <div class="section">
-    <div class="section-title">數字說話</div>
-    <div class="stats">
-      <div class="stat"><div class="stat-num">17+</div><div class="stat-label">年顯示技術經驗</div></div>
-      <div class="stat"><div class="stat-num">99.99%</div><div class="stat-label">Micro-LED 轉移良率</div></div>
-      <div class="stat"><div class="stat-num">700萬+</div><div class="stat-label">顯示模組出貨量</div></div>
-    </div>
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">17+</div>
+    <div class="stat-label">年顯示技術經驗</div>
   </div>
+  <div class="stat">
+    <div class="stat-num">99.99%</div>
+    <div class="stat-label">Micro-LED 轉移良率</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">700萬+</div>
+    <div class="stat-label">顯示模組出貨量</div>
+  </div>
+</div>
 
-  <div class="section">
-    <div class="section-title">關於我</div>
-    <p>
-      我是一位資深顯示技術工程師，目前任職於群創光電（Innolux）擔任資深副理，
-      負責次世代 Micro-LED 技術研發。我的專業橫跨 Micro-LED 巨量轉移（流體自組裝 FSA）、
-      LCD-TFT 製程整合、以及新產品導入（NPI）全流程管理。
-    </p>
-    <p>
-      2024 年，我與工研院（ITRI）及業成（GIS）共同研發的 13.3 吋可撓式透明 Micro-LED 顯示面板，
-      榮獲 <strong>2024 Touch Taiwan 優秀產品獎</strong>。
-    </p>
-    <p>
-      學術背景方面，我畢業於淡江大學化學與材料工程系碩士班，
-      論文專注於水性聚氨酯-奈米金複合材料之研究。
-    </p>
-  </div>
+<div class="section">
+  <div class="section-head"><div class="section-title">關於我</div></div>
+  <p>
+    我是一位資深顯示技術工程師，目前任職於群創光電（Innolux）擔任資深副理，
+    負責次世代 Micro-LED 技術研發。我的專業橫跨 Micro-LED 巨量轉移（流體自組裝 FSA）、
+    LCD-TFT 製程整合、以及新產品導入（NPI）全流程管理。
+  </p>
+  <p>
+    2024 年，我與工研院（ITRI）及業成（GIS）共同研發的 13.3 吋可撓式透明 Micro-LED 顯示面板，
+    榮獲 <strong>2024 Touch Taiwan 優秀產品獎</strong>。
+  </p>
+  <p>
+    學術背景方面，畢業於淡江大學化學與材料工程系碩士班，
+    論文專注於水性聚氨酯-奈米金複合材料之研究。
+  </p>
+</div>
 
-  <div class="section">
-    <div class="section-title">核心技術</div>
-    <div class="skills-grid">
-      {[
-        'Micro-LED 流體自組裝（FSA）',
-        'Micro-LED 巨量轉移',
-        'LCD-TFT 製程整合',
-        'LTPS 技術',
-        'AOI 自動光學檢測',
-        'FMEA 失效分析',
-        'Six Sigma DMAIC',
-        'NPI 新產品導入',
-        '供應鏈品質管理',
-        '車載顯示器開發',
-        'Aerosol Jet 3D Ag 線路修補',
-        'COW / COC 品質監控',
-      ].map(s => <span class="skill-tag">{s}</span>)}
-    </div>
+<div class="section">
+  <div class="section-head"><div class="section-title">核心技術</div></div>
+  <div class="skills-grid">
+    {[
+      'Micro-LED 流體自組裝（FSA）',
+      'Micro-LED 巨量轉移',
+      'LCD-TFT 製程整合',
+      'LTPS 技術',
+      'AOI 自動光學檢測',
+      'FMEA 失效分析',
+      'Six Sigma DMAIC',
+      'NPI 新產品導入',
+      '供應鏈品質管理',
+      '車載顯示器開發',
+      'Aerosol Jet 3D Ag 線路修補',
+      'COW / COC 品質監控',
+    ].map(s => <span class="skill-tag">{s}</span>)}
   </div>
+</div>
 </Base>

@@ -1,0 +1,237 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const jobs = [
+  {
+    company: "Innolux Corporation",
+    companyZh: "群創光電",
+    location: "Miaoli, Taiwan",
+    initial: "I",
+    color: "#92400e",
+    colorBg: "#fef3c7",
+    title: "Senior Deputy Manager — Next-Gen Display Technology",
+    period: "May 2022 — Present",
+    highlights: [
+      "Completed Micro-LED FSA technology transfer from a US laboratory to Taiwan factory within 6 months, achieving small-batch production with 99.99% transfer yield.",
+      "Led the establishment of Innolux Display Technology Co., including Science Park application, facility planning, and factory registration.",
+      "Directed X35 Micro-LED fab project, implementing G3.5 substrate AOI and Wafer AOI inspection systems with quantitative yield modeling.",
+      "Co-developed a 13.3-inch flexible transparent Micro-LED display with ITRI and GIS, winning the 2024 Touch Taiwan Outstanding Product Award.",
+      "Led laser repair and UV-curable silver adhesive processes to restore broken metal traces in 187-inch Micro-LED tiled display modules, reducing rework and scrap.",
+    ],
+    tags: ["Micro-LED", "FSA", "AOI", "NPI"],
+  },
+  {
+    company: "Leia Inc.",
+    companyZh: "鐳亞電子",
+    location: "Suzhou, China",
+    initial: "L",
+    color: "#1d4ed8",
+    colorBg: "#eff6ff",
+    title: "Senior Manager — Process Engineering",
+    period: "Nov 2021 — May 2022",
+    highlights: [
+      "Led industrialization of light-field and holographic display hardware manufacturing processes.",
+      "Established automotive platform quality standards including PFMEA and SC/CC definition lists compliant with IATF16949.",
+      "Managed 12.3-inch automotive display project, achieving Design Review (DR) milestone in Q2 2022.",
+    ],
+    tags: ["Automotive Display", "IATF16949", "PFMEA"],
+  },
+  {
+    company: "Foxconn Technology Group",
+    companyZh: "鴻海精密工業",
+    location: "Hsinchu, Taiwan",
+    initial: "F",
+    color: "#047857",
+    colorBg: "#d1fae5",
+    title: "Deputy Manager — Technology Integration R&D Center",
+    period: "Nov 2014 — Oct 2021",
+    highlights: [
+      "Led display failure analysis (FA) and product process assurance (PE) for small/medium-size displays.",
+      "Participated in Taiwan's first G6 (1850mm×1500mm) LTPS-TFT fab construction; successfully transferred technology to Innolux within two years.",
+      "Qualified Apple, Huawei, Xiaomi, and Bosch; shipped 7M+ units of 6.67-inch Redmi K30 with <1000 ppm customer return rate.",
+      "Co-developed cost-optimized D520 product with Sharp, achieving mass production targets.",
+      "Certified Foxconn internal instructor (2018); won Best Engineer Competition (2016); promoted from Senior Engineer to Deputy Manager in 6 months.",
+    ],
+    tags: ["LTPS", "FMEA", "Six Sigma", "Reliability"],
+  },
+  {
+    company: "AUO Corporation",
+    companyZh: "友達光電",
+    location: "Singapore",
+    initial: "A",
+    color: "#7c3aed",
+    colorBg: "#ede9fe",
+    title: "Senior Engineer — TFT-LCD Process Integration",
+    period: "Oct 2012 — Aug 2014",
+    highlights: [
+      "Developed the world's first 538 PPI high-resolution AHVA mass production technology (Vivo X-Play 3S).",
+      "Identified root cause through ESD troubleshooting and DOE experiments, improving yield by ~20%.",
+      "Responsible for rapid failure analysis at module factories to identify front-end process-related failure modes.",
+    ],
+    tags: ["AHVA", "ESD", "DOE", "High-PPI"],
+  },
+  {
+    company: "Chimei-Innolux",
+    companyZh: "奇美電子",
+    location: "Miaoli, Taiwan",
+    initial: "C",
+    color: "#b45309",
+    colorBg: "#fff7ed",
+    title: "Senior Engineer — Product Project Engineering",
+    period: "Aug 2011 — Aug 2012",
+    highlights: [
+      "TFT-LCD new product development and pre-mass production yield improvement (iPhone 4 & 4S ramp-up).",
+      "Served as TPM cross-functional coordinator, aligning design, engineering, and manufacturing teams.",
+    ],
+    tags: ["LTPS", "Color Filter", "iPhone"],
+  },
+  {
+    company: "TPO Displays",
+    companyZh: "統寶光電",
+    location: "Miaoli, Taiwan",
+    initial: "T",
+    color: "#0369a1",
+    colorBg: "#e0f2fe",
+    title: "Engineer — New Product Introduction",
+    period: "Jan 2008 — Aug 2011",
+    highlights: [
+      "Managed CELL process NPI projects, evaluating pre-module lighting yield and analyzing defect failure modes.",
+      "Improved cutting strength and received customer approval (Samsung 3.7-inch, passed 4PB test spec).",
+    ],
+    tags: ["CELL", "FMEA", "Samsung"],
+  },
+];
+---
+<Base title="Experience" lang="en" langSwitchHref="/experience">
+<style>
+  .page-header { margin-bottom: 3rem; }
+  .page-header h1 {
+    font-family: var(--font-serif);
+    font-size: 2.4rem; font-weight: 700;
+    letter-spacing: -0.03em; margin-bottom: 0.5rem;
+  }
+  .page-sub { color: var(--color-muted); font-size: 1rem; }
+
+  .timeline { position: relative; max-width: 800px; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 27px; top: 0; bottom: 0;
+    width: 1px; background: var(--color-border);
+  }
+  .job { position: relative; padding-left: 72px; margin-bottom: 3rem; }
+  .job-logo {
+    position: absolute; left: 0; top: 0;
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700;
+    border: 1px solid var(--color-border); flex-shrink: 0;
+  }
+  .job-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius); padding: 1.75rem;
+    transition: box-shadow 0.2s;
+  }
+  .job-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .job-header { margin-bottom: 1.25rem; }
+  .job-company { font-family: var(--font-serif); font-weight: 700; font-size: 1.15rem; margin-bottom: 0.2rem; }
+  .job-company-zh { font-size: 0.85rem; color: var(--color-muted); margin-bottom: 0.35rem; }
+  .job-title { color: var(--color-muted); font-size: 0.9rem; margin-bottom: 0.6rem; }
+  .job-meta { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .job-period {
+    display: inline-flex; align-items: center;
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--color-accent); background: var(--color-accent-l);
+    padding: 0.2rem 0.7rem; border-radius: 99px;
+  }
+  .job-location { font-size: 0.8rem; color: var(--color-subtle); }
+  ul { list-style: none; padding: 0; margin-bottom: 1.25rem; }
+  li {
+    position: relative; padding-left: 1.1rem;
+    margin-bottom: 0.6rem; font-size: 0.9rem;
+    color: #44403c; line-height: 1.75;
+  }
+  li::before {
+    content: ''; position: absolute; left: 0; top: 0.6em;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--color-accent);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-size: 0.75rem; padding: 0.2rem 0.65rem;
+    border: 1px solid var(--color-border); border-radius: 99px;
+    color: var(--color-muted); background: var(--color-bg-soft);
+  }
+
+  .edu-section {
+    max-width: 800px; margin-top: 1rem; padding-top: 3rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .edu-title { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .edu-card {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius); padding: 1.5rem;
+  }
+  .edu-logo {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: #fef3c7; border: 1px solid var(--color-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem; flex-shrink: 0;
+  }
+  .edu-school { font-weight: 700; font-size: 1rem; margin-bottom: 0.25rem; }
+  .edu-degree { color: var(--color-muted); font-size: 0.88rem; margin-bottom: 0.4rem; }
+  .edu-thesis { font-size: 0.83rem; color: var(--color-subtle); font-style: italic; }
+
+  @media (max-width: 640px) {
+    .timeline::before { display: none; }
+    .job { padding-left: 0; padding-top: 3.5rem; }
+    .job-logo { top: 0; left: 0; }
+  }
+</style>
+
+<div class="page-header">
+  <h1>Experience</h1>
+  <p class="page-sub">17 years in display technology — Taiwan, China, and Singapore</p>
+</div>
+
+<div class="timeline">
+  {jobs.map(job => (
+    <div class="job">
+      <div class="job-logo" style={`background:${job.colorBg};color:${job.color};border-color:${job.colorBg}`}>
+        {job.initial}
+      </div>
+      <div class="job-card">
+        <div class="job-header">
+          <div class="job-company">{job.company}</div>
+          <div class="job-company-zh">{job.companyZh}</div>
+          <div class="job-title">{job.title}</div>
+          <div class="job-meta">
+            <span class="job-period">{job.period}</span>
+            <span class="job-location">📍 {job.location}</span>
+          </div>
+        </div>
+        <ul>
+          {job.highlights.map(h => <li>{h}</li>)}
+        </ul>
+        <div class="tags">
+          {job.tags.map(t => <span class="tag">{t}</span>)}
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<div class="edu-section">
+  <div class="edu-title">Education</div>
+  <div class="edu-card">
+    <div class="edu-logo">🎓</div>
+    <div>
+      <div class="edu-school">Tamkang University 淡江大學</div>
+      <div class="edu-degree">M.S. Chemical & Materials Engineering · 2005–2007</div>
+      <div class="edu-thesis">Thesis: Preparation and Characterization of Waterborne Polyurethane–Nano-Gold Composite Materials</div>
+    </div>
+  </div>
+</div>
+</Base>
