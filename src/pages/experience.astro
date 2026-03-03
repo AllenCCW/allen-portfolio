@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+
+const jobs = [
+  {
+    company: "群創光電 (Innolux)",
+    location: "台灣苗栗",
+    title: "資深副理 — 次世代顯示技術推進部",
+    period: "2022年5月 — 至今",
+    highlights: [
+      "六個月內完成美國實驗室 Micro-LED FSA 技術轉移至台灣工廠，達成小批量生產，實績轉移良率高達 99.99%。",
+      "主導建立群超顯示科技公司，負責新竹科學園區申請、廠房規劃、工廠登記等前置準備。",
+      "主導 X35 Micro-LED 建廠專案，導入 G3.5 基板 AOI 及 Wafer AOI 檢測系統，建立量化良率數據模型。",
+      "與工研院（ITRI）及業成（GIS）合作開發 13.3 吋可撓式透明 Micro-LED 顯示面板，榮獲 2024 Touch Taiwan 優秀產品獎。",
+      "負責 187 吋拼接 Micro-LED 顯示模組金屬線路斷線修補，導入雷射修復與銀膠光固化技術，降低重工次數與報廢損耗。",
+    ],
+    tags: ["Micro-LED", "FSA", "AOI", "NPI"],
+  },
+  {
+    company: "鐳亞電子 (Leia Inc.)",
+    location: "中國蘇州",
+    title: "資深經理 — 製程工藝部",
+    period: "2021年11月 — 2022年5月",
+    highlights: [
+      "負責光場顯示技術與全像顯示硬體的製程工業化。",
+      "建立車載平台規格標準，包含 PFMEA、SC/CC 定義清單，符合 IATF16949 認證。",
+      "負責 12.3 吋車載顯示專案，2021 Q4 啟動，2022 Q2 達成設計驗證（DR）里程碑。",
+    ],
+    tags: ["車載顯示", "IATF16949", "PFMEA"],
+  },
+  {
+    company: "鴻海精密工業 (Foxconn)",
+    location: "台灣新竹",
+    title: "副理 — 技術整合研發中心",
+    period: "2014年11月 — 2021年10月",
+    highlights: [
+      "帶領團隊負責顯示失效分析（FA）及產品製程保證（PE），專責中小尺寸顯示器可靠度驗證。",
+      "參與台灣首座 G6（1850mm×1500mm）LTPS-TFT 基板廠建置，並於兩年內成功技轉至群創光電。",
+      "成功導入 Apple、Huawei、Xiaomi、Bosch 等品牌，交付超過 700 萬台 6.67 吋 Redmi K30，客戶退貨率低於 1000 ppm。",
+      "與夏普（Sharp）合作開發 D520 成本優化產品，達成量產目標。",
+      "2018 年通過鴻海內部認證講師資格；2015 年獲 A+ KPI 評等，2016 年獲最佳工程師競賽冠軍，並在六個月內由資深工程師晉升副理。",
+    ],
+    tags: ["LTPS", "FMEA", "Six Sigma", "可靠度驗證"],
+  },
+  {
+    company: "友達光電 (AUO)",
+    location: "新加坡",
+    title: "資深工程師 — TFT-LCD 製程整合",
+    period: "2012年10月 — 2014年8月",
+    highlights: [
+      "開發全球首款 538 PPI 高解析度 AHVA 量產技術（Vivo X-Play 3S）。",
+      "透過 ESD 故障排查與 DOE 實驗找出失效根因，良率提升近 20%。",
+      "專責模組工廠快速故障排查，確認與前端製程相關的失效模式根因。",
+    ],
+    tags: ["AHVA", "ESD", "DOE", "高PPI"],
+  },
+  {
+    company: "奇美電子 (Chimei-Innolux)",
+    location: "台灣苗栗",
+    title: "資深工程師 — 產品專案工程",
+    period: "2011年8月 — 2012年8月",
+    highlights: [
+      "TFT-LCD 新產品開發與量產前良率提升（iPhone4 & iPhone4s 量產導入）。",
+      "擔任 TPM 跨部門專責窗口，協調設計、工程、製造各部門資源。",
+    ],
+    tags: ["LTPS", "Color Filter", "iPhone"],
+  },
+  {
+    company: "統寶光電 (TPO Displays)",
+    location: "台灣苗栗",
+    title: "高級工程師 — 新產品導入工程",
+    period: "2008年1月 — 2011年8月",
+    highlights: [
+      "CELL 製程新產品專案，確認模組前點亮良率並分析不良缺陷失效真因。",
+      "改善切割強度並取得客戶認可（Samsung 3.7 吋，4PB 測試規格通過）。",
+    ],
+    tags: ["CELL", "FMEA", "Samsung"],
+  },
+];
+---
+<Base title="工作經歷">
+  <style>
+    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+    .page-sub { color: var(--color-muted); margin-bottom: 3rem; font-size: 0.97rem; }
+
+    .timeline { position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0.5rem; bottom: 0;
+      width: 2px; background: var(--color-border);
+    }
+    .job { position: relative; padding-left: 2rem; margin-bottom: 3rem; }
+    .job::before {
+      content: ''; position: absolute; left: -5px; top: 0.4rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--color-accent); border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--color-accent);
+    }
+    .job-header { margin-bottom: 0.75rem; }
+    .job-company { font-weight: 700; font-size: 1.1rem; }
+    .job-title { color: var(--color-muted); font-size: 0.92rem; margin-top: 0.1rem; }
+    .job-period {
+      display: inline-block; font-size: 0.78rem; font-weight: 500;
+      color: var(--color-accent); background: #eff6ff;
+      padding: 0.2rem 0.6rem; border-radius: 99px; margin-top: 0.35rem;
+    }
+    .job-location { font-size: 0.78rem; color: var(--color-muted); margin-left: 0.5rem; }
+    ul { list-style: none; padding: 0; }
+    ul li { position: relative; padding-left: 1rem; margin-bottom: 0.5rem; font-size: 0.9rem; color: #374151; line-height: 1.7; }
+    ul li::before { content: '·'; position: absolute; left: 0; color: var(--color-accent); font-weight: 700; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .tag {
+      font-size: 0.75rem; padding: 0.2rem 0.6rem;
+      border: 1px solid var(--color-border); border-radius: 99px;
+      color: var(--color-muted);
+    }
+
+    .edu { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--color-border); }
+    .edu h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+    .edu-item { background: var(--color-bg-soft); border: 1px solid var(--color-border); border-radius: 12px; padding: 1.25rem 1.5rem; }
+    .edu-school { font-weight: 700; }
+    .edu-degree { color: var(--color-muted); font-size: 0.9rem; margin-top: 0.25rem; }
+    .edu-thesis { font-size: 0.85rem; color: var(--color-muted); margin-top: 0.5rem; font-style: italic; }
+  </style>
+
+  <h1>工作經歷</h1>
+  <p class="page-sub">17 年顯示技術產業歷程，橫跨台灣、中國、新加坡</p>
+
+  <div class="timeline">
+    {jobs.map(job => (
+      <div class="job">
+        <div class="job-header">
+          <div class="job-company">{job.company}</div>
+          <div class="job-title">{job.title}</div>
+          <div>
+            <span class="job-period">{job.period}</span>
+            <span class="job-location">📍 {job.location}</span>
+          </div>
+        </div>
+        <ul>
+          {job.highlights.map(h => <li>{h}</li>)}
+        </ul>
+        <div class="tags">
+          {job.tags.map(t => <span class="tag">{t}</span>)}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="edu">
+    <h2>學歷</h2>
+    <div class="edu-item">
+      <div class="edu-school">淡江大學 TamKang University</div>
+      <div class="edu-degree">化學與材料工程系 高分子合成組 · 碩士 · 2005–2007</div>
+      <div class="edu-thesis">論文：水性聚氨酯-奈米金複合材料之製備與特性分析</div>
+    </div>
+  </div>
+</Base>

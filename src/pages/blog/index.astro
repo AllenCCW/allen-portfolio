@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+
+// In the future, you can use Astro's content collections here
+// For now, we'll have a placeholder blog page
+const posts = [
+  {
+    title: "Micro-LED 巨量轉移技術：流體自組裝（FSA）的突破之路",
+    date: "2024-06-01",
+    category: "技術分享",
+    excerpt: "分享我們團隊如何在六個月內完成美國實驗室 FSA 技術轉移到台灣工廠，並達成 99.99% 的量產轉移良率。",
+    slug: "micro-led-fsa-transfer",
+  },
+  {
+    title: "2024 Touch Taiwan 優秀產品獎：13.3 吋透明 Micro-LED 面板開發歷程",
+    date: "2024-08-15",
+    category: "專案心得",
+    excerpt: "與工研院、業成合作開發可撓式透明顯示面板，這是一段充滿挑戰的旅程，也是台灣顯示技術的重要里程碑。",
+    slug: "touch-taiwan-award-2024",
+  },
+  {
+    title: "FMEA 在 Micro-LED 製程中的應用：從設計到量產的風險管控",
+    date: "2024-03-10",
+    category: "技術分享",
+    excerpt: "DFMEA、PFMEA、SFMEA 三大工具如何協助我們在 Micro-LED 量產過程中系統性識別與控制風險。",
+    slug: "fmea-micro-led-process",
+  },
+];
+---
+<Base title="文章">
+  <style>
+    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+    .page-sub { color: var(--color-muted); margin-bottom: 3rem; font-size: 0.97rem; }
+
+    .posts { display: flex; flex-direction: column; gap: 0; }
+    .post-item {
+      padding: 1.75rem 0; border-bottom: 1px solid var(--color-border);
+      display: block; transition: none;
+    }
+    .post-item:first-child { border-top: 1px solid var(--color-border); }
+    .post-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
+    .post-cat {
+      font-size: 0.75rem; font-weight: 600; color: var(--color-accent);
+      background: #eff6ff; padding: 0.2rem 0.6rem; border-radius: 99px;
+    }
+    .post-date { font-size: 0.8rem; color: var(--color-muted); }
+    .post-title {
+      font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 0.4rem; color: var(--color-text);
+      transition: color 0.15s;
+    }
+    .post-item:hover .post-title { color: var(--color-accent); }
+    .post-excerpt { font-size: 0.88rem; color: var(--color-muted); line-height: 1.65; }
+
+    .coming-soon {
+      text-align: center; padding: 4rem 2rem;
+      background: var(--color-bg-soft); border-radius: 16px;
+      border: 1px dashed var(--color-border);
+      margin-top: 2rem;
+    }
+    .coming-soon p { color: var(--color-muted); font-size: 0.92rem; margin-top: 0.5rem; }
+  </style>
+
+  <h1>文章</h1>
+  <p class="page-sub">分享顯示技術、工程管理與職涯心得</p>
+
+  <div class="posts">
+    {posts.map(post => (
+      <a href={`/blog/${post.slug}`} class="post-item">
+        <div class="post-meta">
+          <span class="post-cat">{post.category}</span>
+          <span class="post-date">{new Date(post.date).toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+        </div>
+        <div class="post-title">{post.title}</div>
+        <div class="post-excerpt">{post.excerpt}</div>
+      </a>
+    ))}
+  </div>
+
+  <div class="coming-soon">
+    <strong>🚀 更多文章即將發布</strong>
+    <p>正在整理多年的技術積累與工程心得，敬請期待。</p>
+  </div>
+</Base>
